@@ -17,7 +17,7 @@ public class World {
     start = System.currentTimeMillis();
   }
   void tick(float delta){
-    for(object : objects){
+    for(GameObject object : objects){
       object.tick();
     }
     object.vy += gravity;
