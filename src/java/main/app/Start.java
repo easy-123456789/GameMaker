@@ -6,12 +6,12 @@ public class Start {
     new Start().start();
   }
   public void start(){
-    Jframe frame = new Jframe();
-    JTextField field = new JTextArea(10, 40);
+    JFrame frame = new JFrame();
+    JTextArea field = new JTextArea(10, 40);
     JButton b = new JButton("Compile + Run");
     String code = "";
     b.addActionListener(e -> {
-      FileHelper.writeFile("game.java", feild.getText());
+      FileHelper.writeFile("game.java", field.getText());
     });
     frame.add(b);
     frame.add(field);
