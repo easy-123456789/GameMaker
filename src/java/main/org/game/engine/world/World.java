@@ -22,4 +22,7 @@ public class World {
     }
     object.vy += gravity;
   }
+  public boolean void collides(GamObject o1, GameObject o2) {
+    return ((o1.position.x > o2.position.x && (o1.position.y )))
+  }
 }
