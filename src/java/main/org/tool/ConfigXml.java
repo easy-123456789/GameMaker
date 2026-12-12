@@ -6,7 +6,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
 public class ConfigXml {
-    public static void readVersion throws Exception {
+    public static String readVersion throws Exception {
       Document document = DocumentBuilderFactory.newInstance()
                 .newDocumentBuilder()
                 .parse(new File("config.xml"));
