@@ -1,11 +1,11 @@
+package org.gamemaker.helpers;
+
 import java.io.File;                  
 import java.io.FileNotFoundException; 
 import java.util.Scanner;             
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
-package org.gamemaker.helpers;
 
 public class FileHelper {
   public static void writeFile(String filename, String content) {
