@@ -6,7 +6,7 @@ public class World {
   int gravity = 0;
   long start = System.currentTimeMillis();
   long end = System.currentTimeMillis();
-  ArrayList<GameObject> objects = new ArrayList<>();
+  static ArrayList<GameObject> objects = new ArrayList<>();
   World(int gravityIntensity){
     gravity = gravityIntensity;
   }
@@ -17,7 +17,7 @@ public class World {
     start = System.currentTimeMillis();
   }
   void tick(float delta){
-    for(GameObject object : objects){
+    for(GameObject object : World.objects){
       object.tick();
     }
     object.vy += gravity;
