@@ -1,3 +1,5 @@
+package app;
+
 import javax.swing.*;
 import java.awt.*;
 import org.gamemaker.helpers.*;
@@ -15,7 +17,7 @@ public class Start {
     });
     frame.add(b);
     frame.add(field);
-    frame.setVisible(true)
+    frame.setVisible(true);
   }
   
 }
