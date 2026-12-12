@@ -1,5 +1,5 @@
-package org.gamemaker.interfaces;
-import org.gamemaker.classes.Vec2;
+package org.gamemaker.classes;
+import org.gamemaker.classes.*;
 public class GameObject {
   Vec2 position = new Vec2(0, 0);
   float restitution;
