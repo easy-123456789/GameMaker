@@ -1,4 +1,5 @@
 package org.gamemaker.classes;
+
 public class Vec2 {
   double x = 0;
   double y = 0;
