@@ -10,6 +10,7 @@ public class GameObject {
   int width;
   int height;
   void tick(float delta){
-    
+    x += vx;
+    y += vy;
   }
 }
