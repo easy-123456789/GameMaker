@@ -1,17 +1,18 @@
 package org.gamemaker.classes;
-import org.gamemaker.classes.*;
+
 public class GameObject {
-  Vec2 position = new Vec2(0, 0);
-  boolean collides = true;
-  float restitution;
-  float friction;
-  float mass = 1;
-  double vx;
-  double vy;
-  int width;
-  int height;
-  void tick(float delta){
-    x += vx;
-    y += vy;
-  }
+    public Vec2 position = new Vec2(0, 0);
+    public boolean collides = true;
+    public double restitution;
+    public double friction;
+    public double mass = 1;
+    public double vx;
+    public double vy;
+    public int width;
+    public int height;
+
+    public void tick(double deltaSeconds) {
+        position.x += vx * deltaSeconds;
+        position.y += vy * deltaSeconds;
+    }
 }

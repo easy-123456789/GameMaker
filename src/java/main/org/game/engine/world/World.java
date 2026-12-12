@@ -2,6 +2,7 @@ package org.gamemaker.engine;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import org.gamemaker.classes.GameObject;
 
 public class World {
@@ -10,6 +11,10 @@ public class World {
 
     public World(double gravity) {
         this.gravity = gravity;
+    }
+
+    public void addObject(GameObject object) {
+        objects.add(Objects.requireNonNull(object, "object"));
     }
 
     public void tick(double deltaSeconds) {
@@ -46,25 +51,20 @@ public class World {
         double invA = a.mass > 0 ? 1.0 / a.mass : 0;
         double invB = b.mass > 0 ? 1.0 / b.mass : 0;
         double invTotal = invA + invB;
-        if (invTotal == 0) return; // Both objects are immovable.
+        if (invTotal == 0) return;
 
         boolean useX = overlapX < overlapY;
-        double nx = useX
-            ? (a.position.x < b.position.x ? 1 : -1)
-            : 0;
-        double ny = useX
-            ? 0
-            : (a.position.y < b.position.y ? 1 : -1);
+        double nx = useX ? (a.position.x < b.position.x ? 1 : -1) : 0;
+        double ny = useX ? 0 : (a.position.y < b.position.y ? 1 : -1);
         double overlap = useX ? overlapX : overlapY;
 
-        // Separate them so they don't remain overlapped and collide again next tick.
         a.position.x -= nx * overlap * invA / invTotal;
         a.position.y -= ny * overlap * invA / invTotal;
         b.position.x += nx * overlap * invB / invTotal;
         b.position.y += ny * overlap * invB / invTotal;
 
         double relativeVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-        if (relativeVelocity >= 0) return; // Already moving apart.
+        if (relativeVelocity >= 0) return;
 
         double restitution = Math.max(0, Math.min(1,
             Math.min(a.restitution, b.restitution)));
