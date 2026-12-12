@@ -5,7 +5,7 @@ public class GameObject {
   boolean collides = true;
   float restitution;
   float friction;
-  float mass;
+  float mass = 1;
   double vx;
   double vy;
   int width;
