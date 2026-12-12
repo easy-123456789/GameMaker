@@ -3,7 +3,7 @@ import java.awt.*;
 import org.gamemaker.helpers.*;
 public class Start {
   public static void main(String[] args){
-    new Start().start();
+    SwingUtilities.invokeLater(() -> new Start().start());
   }
   public void start(){
     JFrame frame = new JFrame();
@@ -15,6 +15,7 @@ public class Start {
     });
     frame.add(b);
     frame.add(field);
+    frame.setVisible(true)
   }
   
 }
