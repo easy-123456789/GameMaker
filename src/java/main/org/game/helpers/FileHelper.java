@@ -27,6 +27,8 @@ public class FileHelper {
     } catch (FileNotFoundException e) {
       System.out.println("An error occurred.");
       e.printStackTrace();
+    }
+    
     return data;
   }
 }
