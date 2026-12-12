@@ -16,7 +16,7 @@ public class FileHelper {
     }
   }
   public static String readFile(String filename) {
-    Filefile = new File(filename);
+    File file = new File(filename);
     String data = "";
     
     try (Scanner reader = new Scanner(file)) {
