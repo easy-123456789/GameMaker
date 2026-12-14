@@ -6,8 +6,5 @@ public class GameObjectCircle extends GameObject{
       float dis = Math.sqrt((a.position.y - b.position.y) ^ 2 + (a.position.x - b.position.y) ^ 2);
       return dis < a.radius + b.radius;
     }
-    public void tick(double deltaSeconds) {
-        position.x += vx * deltaSeconds;
-        position.y += vy * deltaSeconds;
-    }
+
 }
