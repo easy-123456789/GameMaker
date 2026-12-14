@@ -2,7 +2,7 @@ package org.gamemaker.classes;
 
 public class GameObjectCircle extends GameObject{
     public float radius;
-    collides(GameObjectCircle a, GameObjectCircle b){
+    public boolean collides(GameObjectCircle a, GameObjectCircle b){
       float dis = Math.sqrt((a.position.y - b.position.y) ^ 2 + (a.position.x - b.position.y) ^ 2);
       return dis < a.radius + b.radius;
     }
