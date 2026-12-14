@@ -5,18 +5,45 @@ import java.util.List;
 import java.util.Objects;
 import org.gamemaker.classes.GameObject;
 
+class WorldThread extends Thread {
+    World world;
+    public WorldThread(World world){
+        this.world = world;
+    }
+    public void run(){
+        this.world.update(world);
+    }
+}
 public class World {
+  WorldThread thread;
     private final double gravity;
+    double nowMillis = System.currentTimeMillis();
+    double lastMillis = System.currentTimeMillis();
     private final List<GameObject> objects = new ArrayList<>();
 
     public World(double gravity) {
-        this.gravity = gravity;
+      this.gravity = gravity;
+        
+      this.thread = new WorldThread(this);
+      this.thread.start();
     }
+    public void update() {
+        running = true;
+        long previousTime = System.nanoTime();
 
+        while (running) {
+            long currentTime = System.nanoTime();
+            double deltaSeconds =
+                (currentTime - previousTime) / 1_000_000_000.0;
+            previousTime = currentTime;
+
+            tick(deltaSeconds);
+    }
+}
     public void addObject(GameObject object) {
         objects.add(Objects.requireNonNull(object, "object"));
     }
-
+    
     public void tick(double deltaSeconds) {
         for (GameObject object : objects) {
             object.vy += gravity * deltaSeconds;
