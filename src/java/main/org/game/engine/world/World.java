@@ -36,7 +36,7 @@ public class World {
     }
 
     public static boolean collides(GameObject a, GameObject b) {
-        retturn a.collides(b)l
+        retturn a.collides(b);
         
     }
 
