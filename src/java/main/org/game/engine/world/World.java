@@ -11,14 +11,13 @@ class WorldThread extends Thread {
         this.world = world;
     }
     public void run(){
-        this.world.update(world);
+        this.world.update();
     }
 }
 public class World {
   WorldThread thread;
+    public boolean running;
     private final double gravity;
-    double nowMillis = System.currentTimeMillis();
-    double lastMillis = System.currentTimeMillis();
     private final List<GameObject> objects = new ArrayList<>();
 
     public World(double gravity) {
@@ -63,7 +62,7 @@ public class World {
     }
 
     public static boolean collides(GameObject a, GameObject b) {
-        retturn a.collides(b);
+        return a.collides(b);
         
     }
 
